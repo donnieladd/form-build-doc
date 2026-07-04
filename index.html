@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORM. — Complete Operating System V1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── DESIGN TOKENS ────────────────────────────────── */
+:root {
+  /* ── FORM. GREEN SYSTEM (OFFICIAL) ── */
+  --form-green:        #9CFF00;
+  --form-green-glow:   rgba(156,255,0,0.15);
+  --form-green-soft:   rgba(156,255,0,0.08);
+
+  --bg-black:      #000000;
+  --bg-onyx:       #0A0A0A;
+  --stone-dark:    #1F1F1F;
+  --stone:         #2A2A2A;
+  --stone-light:   #3A3A3A;
+  --text-primary:  #FFFFFF;
+  --text-secondary:#CFCFCF;
+  --text-muted:    #888888;
+  --text-label:    #666666;
+  --form-green:        #9CFF00;
+  --green:             #9CFF00;
+  --green-dim:     rgba(156,255,0,0.08);
+  --form-green-glow:   rgba(156,255,0,0.15);
+  --green-glow:        rgba(156,255,0,0.15);
+  --blue:          #3A39FF;
+  --purple:        #30007C;
+  --purple-soft:   rgba(48,0,124,0.12);
+  --orange:        #FF5E32;
+  --gold:          #D4AF37;
+  --divider:       rgba(255,255,255,0.06);
+  --sidebar:       264px;
+  /* ── FONTS ── */
+  --f-display:  'Bebas Neue', sans-serif;          /* Tungsten substitute */
+  --f-machina:  'Space Grotesk', sans-serif;        /* PP Neue Machina sub */
+  --f-body:     'DM Sans', sans-serif;              /* General Sans sub */
+  --f-mono:     'DM Mono', monospace;               /* DM Mono exact */
+  --f-editorial:'Playfair Display', serif;          /* Canela sub */
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-black);
+  color:var(--text-primary);
+  font-family:var(--f-body);
+  display:flex;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── PROGRESS BAR ────────────────────────────────── */
+.progress{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--green);z-index:999;width:0;
+}
+
+/* ── SIDEBAR ─────────────────────────────────────── */
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;
+  width:var(--sidebar);
+  background:var(--bg-onyx);
+  border-right:1px solid var(--divider);
+  display:flex;flex-direction:column;
+  overflow-y:auto;z-index:100;
+}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--stone);}
+
+.sb-logo{
+  padding:24px 22px 20px;
+  border-bottom:1px solid var(--divider);
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;
+}
+/* Actual FORM. wordmark in sidebar */
+.sb-wordmark{
+  font-family:var(--f-display);
+  font-size:22px;letter-spacing:3px;
+  color:var(--text-primary);line-height:1;
+}
+.sb-wordmark em{color:var(--green);font-style:normal;}
+.sb-tag{
+  font-family:var(--f-mono);font-size:8px;
+  letter-spacing:2.5px;color:var(--green);
+  text-transform:uppercase;margin-top:3px;display:block;
+}
+
+/* ── NAV ─────────────────────────────────────────── */
+.sb-nav{padding:14px 0 40px;flex:1;}
+.nav-section{margin-bottom:2px;}
+.nav-part-label{
+  display:block;padding:12px 22px 4px;
+  font-family:var(--f-mono);font-size:9px;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--green);font-weight:500;
+}
+.nav-link{
+  display:block;padding:6px 22px 6px 30px;
+  font-family:var(--f-body);font-size:12px;font-weight:400;
+  color:var(--text-muted);text-decoration:none;
+  border-left:2px solid transparent;margin-left:-1px;
+  line-height:1.4;transition:all 0.15s;
+}
+.nav-link:hover{color:var(--text-secondary);background:rgba(255,255,255,0.02);}
+.nav-link.active{color:var(--green);border-left-color:var(--green);background:var(--green-dim);}
+
+.sb-footer{
+  padding:14px 22px;border-top:1px solid var(--divider);
+  font-family:var(--f-mono);font-size:9px;color:var(--text-muted);
+  line-height:1.7;
+}
+
+/* ── MAIN CONTENT ────────────────────────────────── */
+.main{
+  margin-left:var(--sidebar);
+  flex:1;
+  /* FULL WIDTH: container controls the 1200px, not the main element */
+  min-width:0;
+}
+
+/* Content constraint */
+.content-wrap{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 60px 120px;
+}
+
+/* ── COVER ───────────────────────────────────────── */
+.cover{
+  position:relative;
+  padding:80px 60px 72px;
+  max-width:1200px;
+  margin:0 auto;
+  overflow:hidden;
+}
+.cover-bg-mark{
+  position:absolute;right:40px;top:20px;
+  width:280px;height:280px;opacity:0.04;
+  pointer-events:none;
+}
+.cover-eyebrow{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:4px;
+  color:var(--green);text-transform:uppercase;margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.cover-eyebrow::before{content:'';display:block;width:24px;height:2px;background:var(--green);}
+
+/* H1 — TUNGSTEN (Bebas Neue) — DOMINANT */
+.cover-h1{
+  font-family:var(--f-display);
+  font-size:clamp(80px, 9vw, 124px);
+  letter-spacing:3px;line-height:0.88;
+  color:var(--text-primary);margin-bottom:10px;
+  text-transform:uppercase;
+}
+.cover-h1 .accent{color:var(--green);}
+
+.cover-tagline{
+  font-family:var(--f-body);font-size:19px;font-weight:300;
+  color:var(--text-secondary);margin-bottom:36px;letter-spacing:0.5px;
+}
+.cover-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;}
+.pill{
+  display:inline-block;padding:5px 13px;
+  border:1px solid var(--divider);
+  font-family:var(--f-mono);font-size:9px;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);
+}
+.pill.g{border-color:var(--green);color:var(--green);}
+.cover-intro{
+  font-family:var(--f-body);font-size:17px;line-height:1.85;
+  color:var(--text-secondary);max-width:680px;
+  border-left:3px solid var(--green);padding-left:20px;
+}
+
+/* ── SECTION DIVIDER ─────────────────────────────── */
+.sec-divider{
+  border:none;border-top:1px solid var(--divider);
+  margin:0;
+}
+
+/* ── PART HEADER ─────────────────────────────────── */
+.part{
+  padding:56px 60px 52px;
+  max-width:1200px;margin:0 auto;
+  position:relative;overflow:hidden;
+  border-top:1px solid var(--divider);
+  border-bottom:1px solid var(--divider);
+  margin-bottom:0;
+}
+.part::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(120deg,rgba(156,255,0,0.04) 0%,transparent 55%);
+  pointer-events:none;
+}
+.part-num{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:4px;
+  color:var(--green);text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.part-num::before{content:'';display:inline-block;width:18px;height:2px;background:var(--green);}
+
+/* H1 for part titles */
+.part-title{
+  font-family:var(--f-display);
+  font-size:clamp(64px,7vw,96px);
+  letter-spacing:2px;color:var(--text-primary);
+  line-height:0.9;text-transform:uppercase;
+}
+
+/* ── CHAPTER ─────────────────────────────────────── */
+.ch{
+  padding:56px 60px 64px;
+  max-width:1200px;margin:0 auto;
+  border-top:1px solid var(--divider);
+}
+.ch-num{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:3px;
+  color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;
+}
+
+/* H2 — TUNGSTEN (chapter titles) — SECONDARY DOMINANT */
+.ch-title{
+  font-family:var(--f-display);
+  font-size:clamp(40px,5vw,60px);
+  letter-spacing:1.5px;color:var(--text-primary);
+  line-height:0.95;text-transform:uppercase;
+  margin-bottom:6px;padding-bottom:16px;
+  border-bottom:2px solid var(--green);
+}
+
+/* H3 — Space Grotesk (PP Neue Machina sub) — STRUCTURAL */
+h3{
+  font-family:var(--f-machina);
+  font-size:16px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.8px;
+  color:var(--text-primary);margin:32px 0 10px;
+}
+
+/* Body — DM Sans (General Sans sub) */
+p{
+  font-family:var(--f-body);
+  font-size:17px;line-height:1.82;
+  color:var(--text-secondary);margin-bottom:16px;
+  font-weight:400;
+}
+p strong{color:var(--text-primary);font-weight:600;}
+
+/* Supporting — DM Sans Medium */
+.supporting{
+  font-family:var(--f-body);
+  font-size:15px;font-weight:500;
+  color:var(--text-secondary);line-height:1.7;
+}
+
+/* ── CALLOUTS ─────────────────────────────────────── */
+/* Pull Quote — CANELA (Playfair Display) — EDITORIAL */
+.pull-quote{
+  font-family:var(--f-editorial);
+  font-size:clamp(20px,2.5vw,26px);
+  font-weight:400;font-style:italic;
+  color:var(--green);line-height:1.55;
+  border-left:3px solid var(--green);
+  padding:16px 24px;margin:28px 0;
+  background:rgba(156,255,0,0.04);
+}
+
+.principle{
+  border:1px solid rgba(212,175,55,0.2);
+  border-left:3px solid var(--gold);
+  padding:14px 20px;margin:22px 0;
+  background:rgba(212,175,55,0.04);
+}
+.p-label{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:7px;
+}
+.p-text{
+  font-family:var(--f-body);font-size:16px;font-weight:600;
+  color:var(--text-primary);line-height:1.6;margin:0;
+}
+
+.analogy{
+  border-left:2px solid rgba(48,0,124,0.6);
+  padding:14px 20px;margin:18px 0;
+  background:rgba(48,0,124,0.06);
+}
+.a-label{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:2.5px;
+  color:rgba(150,100,240,0.9);text-transform:uppercase;margin-bottom:6px;
+}
+.analogy p{
+  font-family:var(--f-editorial);font-style:italic;
+  font-size:15px;color:rgba(200,170,240,0.85);margin:0;line-height:1.7;
+}
+
+.callout{
+  border-left:3px solid var(--orange);
+  padding:14px 20px;margin:18px 0;
+  background:rgba(255,94,50,0.05);
+}
+.callout p{
+  color:rgba(255,150,110,0.95);margin:0;
+  font-weight:600;font-size:15px;
+}
+
+/* Micro label — DM Mono */
+.micro{
+  font-family:var(--f-mono);font-size:11px;font-weight:400;
+  letter-spacing:3px;color:var(--text-muted);
+  text-transform:uppercase;
+}
+
+/* ── LISTS ─────────────────────────────────────────── */
+ul.sl,ol.sl{list-style:none;margin:12px 0 20px;padding:0;}
+ul.sl li{
+  padding:7px 0 7px 22px;border-bottom:1px solid var(--divider);
+  font-size:16px;color:var(--text-secondary);
+  line-height:1.65;position:relative;
+}
+ul.sl li::before{
+  content:'—';position:absolute;left:0;
+  color:var(--green);font-family:var(--f-mono);font-size:12px;
+}
+ol.sl{counter-reset:item;}
+ol.sl li{
+  counter-increment:item;
+  padding:7px 0 7px 28px;border-bottom:1px solid var(--divider);
+  font-size:16px;color:var(--text-secondary);line-height:1.65;
+  position:relative;
+}
+ol.sl li::before{
+  content:counter(item)'.';position:absolute;left:0;
+  color:var(--green);font-family:var(--f-mono);font-size:11px;font-weight:500;
+}
+
+/* ── TABLE ─────────────────────────────────────────── */
+.dt{width:100%;border-collapse:collapse;margin:14px 0 26px;font-size:14px;}
+.dt thead th{
+  background:var(--stone-dark);color:var(--text-primary);
+  text-align:left;padding:11px 14px;
+  border-bottom:2px solid var(--green);
+  font-family:var(--f-mono);font-size:9px;
+  letter-spacing:1.8px;text-transform:uppercase;font-weight:500;
+}
+.dt tbody tr{border-bottom:1px solid var(--divider);transition:background 0.1s;}
+.dt tbody tr:hover{background:rgba(255,255,255,0.015);}
+.dt tbody tr:nth-child(even){background:rgba(255,255,255,0.01);}
+.dt tbody td{
+  padding:11px 14px;color:var(--text-secondary);
+  line-height:1.6;vertical-align:top;font-size:14px;
+}
+.dt tbody td:first-child{color:var(--text-primary);font-weight:600;font-size:13px;}
+
+/* ── CODE BLOCK ────────────────────────────────────── */
+.code{
+  background:rgba(255,255,255,0.025);
+  border-left:2px solid var(--green);
+  padding:16px 20px;margin:14px 0;
+  font-family:var(--f-mono);font-size:12px;
+  color:rgba(156,255,0,0.85);line-height:1.75;
+  white-space:pre;overflow-x:auto;
+}
+
+/* ── BACKGROUND TEXTURES ────────────────────────────── */
+/* Grid texture for depth sections */
+.bg-grid{
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+
+/* ── SIGNATURE ──────────────────────────────────────── */
+.sig-block{
+  max-width:1200px;margin:0 auto;
+  padding:72px 60px 80px;
+  border-top:2px solid var(--green);
+}
+.sig-eyebrow{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:3.5px;
+  color:var(--text-muted);text-transform:uppercase;margin-bottom:20px;
+}
+.sig-svg{margin:0 0 12px -4px;}
+.sig-name{
+  font-family:var(--f-display);font-size:38px;letter-spacing:3px;
+  color:var(--text-primary);line-height:1;margin-bottom:6px;
+}
+.sig-role{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:2px;
+  color:var(--green);text-transform:uppercase;
+}
+.sig-meta{
+  margin-top:28px;padding-top:16px;border-top:1px solid var(--divider);
+  font-family:var(--f-mono);font-size:10px;color:var(--text-muted);
+  display:flex;gap:20px;flex-wrap:wrap;line-height:1.6;
+}
+
+/* ── CLOSING SECTION ────────────────────────────────── */
+.closing{
+  padding:72px 60px 0;
+  max-width:1200px;margin:0 auto;
+  border-top:2px solid var(--green);
+}
+.decl{
+  font-family:var(--f-display);font-size:clamp(28px,3vw,40px);
+  letter-spacing:1px;text-transform:uppercase;
+  color:var(--text-primary);line-height:1.2;margin:24px 0 16px;
+}
+.finale{
+  font-family:var(--f-display);font-size:clamp(22px,2.5vw,32px);
+  letter-spacing:1px;text-transform:uppercase;
+  color:var(--green);
+}
+
+/* ── SCROLLBAR ──────────────────────────────────────── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg-onyx);}
+::-webkit-scrollbar-thumb{background:var(--stone);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:rgba(156,255,0,0.4);}
+</style>
+</head>
+<body>
+
+<div class="progress" id="pb"></div>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <a class="sb-logo" href="#cover">
+    <!-- Accurate crosshair brand mark -->
+    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+      <circle cx="50" cy="50" r="45" stroke="#FDFDFD" stroke-width="3.5"/>
+      <circle cx="50" cy="50" r="28" stroke="#FDFDFD" stroke-width="2"/>
+      <circle cx="50" cy="50" r="9" fill="#9CFF00"/>
+      <rect x="47.5" y="4" width="5" height="13" fill="#9CFF00"/>
+      <rect x="47.5" y="83" width="5" height="13" fill="#9CFF00"/>
+      <rect x="4" y="47.5" width="13" height="5" fill="#9CFF00"/>
+      <rect x="83" y="47.5" width="13" height="5" fill="#9CFF00"/>
+    </svg>
+    <div>
+      <div class="sb-wordmark">FORM<em>.</em></div>
+      <span class="sb-tag">Operating System V1</span>
+    </div>
+  </a>
+  <nav class="sb-nav">
+    <div class="nav-section">
+      <span class="nav-part-label">Introduction</span>
+      <a class="nav-link" href="#cover">Overview</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-part-label">Part I — Design</span>
+      <a class="nav-link" href="#ch01">01 · Get Your Mind Right</a>
+      <a class="nav-link" href="#ch02">02 · The Four Buckets</a>
+      <a class="nav-link" href="#ch03">03 · Screens, Containers &amp; Grids</a>
+      <a class="nav-link" href="#ch04">04 · Spacing</a>
+      <a class="nav-link" href="#ch05">05 · Typography</a>
+      <a class="nav-link" href="#ch06">06 · Color</a>
+      <a class="nav-link" href="#ch07">07 · Motion</a>
+      <a class="nav-link" href="#ch08">08 · Figma as Your Studio</a>
+      <a class="nav-link" href="#ch09">09 · Figma Page Structure</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-part-label">Part II — Revenue</span>
+      <a class="nav-link" href="#ch10">10 · Your Website's One Job</a>
+      <a class="nav-link" href="#ch11">11 · The Call That Closes</a>
+      <a class="nav-link" href="#ch12">12 · Financial Model</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-part-label">Part III — Operations</span>
+      <a class="nav-link" href="#ch13">13 · Monday.com Command Center</a>
+      <a class="nav-link" href="#ch14">14 · Automation</a>
+      <a class="nav-link" href="#ch15">15 · Client Delivery</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-part-label">Part IV — Content</span>
+      <a class="nav-link" href="#ch16">16 · Content Is Authority</a>
+      <a class="nav-link" href="#ch17">17 · Visual Content System</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-part-label">Part V — Scale</span>
+      <a class="nav-link" href="#ch18">18 · Building the Team</a>
+      <a class="nav-link" href="#ch19">19 · SOPs</a>
+      <a class="nav-link" href="#ch20">20 · Executive Dashboard</a>
+      <a class="nav-link" href="#ch21">21 · The Scale Plan</a>
+    </div>
+  </nav>
+  <div class="sb-footer">
+    Dontae Ladson Writing System<br>
+    Internal Reference &mdash; Not for Distribution<br>
+    V1.0 &mdash; 2026
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+<!-- COVER — full-width with grid texture background -->
+<section id="cover" style="background:var(--bg-onyx);position:relative;border-bottom:1px solid var(--divider);">
+  <!-- Background layers -->
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 75% 35%,rgba(156,255,0,0.10) 0%,transparent 55%),radial-gradient(circle at 20% 75%,rgba(48,0,124,0.12) 0%,transparent 55%);pointer-events:none;"></div>
+  <!-- Watermark brand mark -->
+  <div style="position:absolute;right:80px;top:40px;opacity:0.05;pointer-events:none;">
+    <svg width="320" height="320" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" stroke="white" stroke-width="3"/>
+      <circle cx="100" cy="100" r="66" stroke="white" stroke-width="2"/>
+      <circle cx="100" cy="100" r="40" stroke="white" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="18" fill="white"/>
+      <rect x="97" y="4" width="6" height="24" fill="white"/>
+      <rect x="97" y="172" width="6" height="24" fill="white"/>
+      <rect x="4" y="97" width="24" height="6" fill="white"/>
+      <rect x="172" y="97" width="24" height="6" fill="white"/>
+    </svg>
+  </div>
+  <div class="cover">
+    <div class="cover-eyebrow">FORM. &mdash; COMPLETE OPERATING SYSTEM</div>
+    <div class="cover-h1">FORM<span class="accent">.</span></div>
+    <div class="cover-tagline">Design &nbsp;&mdash;&nbsp; Revenue &nbsp;&mdash;&nbsp; Operations &nbsp;&mdash;&nbsp; Content &nbsp;&mdash;&nbsp; Scale</div>
+    <div class="cover-pills">
+      <span class="pill g">V1.0</span>
+      <span class="pill">Dontae Ladson Writing System</span>
+      <span class="pill">Internal Reference</span>
+      <span class="pill">21 Chapters &middot; 5 Parts</span>
+    </div>
+    <p class="cover-intro">
+      This is not a textbook. This is not a how-to guide written by someone who has never done the thing.
+      This is everything researched, compressed into the framework your brain actually needs.
+      Patterns. Principles. Analogies. Architecture.
+      The kind of knowledge that, once you have it, you cannot unsee.
+    </p>
+  </div>
+</section>
+
+<!-- ═════ PART I ═════ -->
+<section class="part" id="part1">
+  <div class="part-num">Part I</div>
+  <div class="part-title">THE DESIGN<br>SYSTEM</div>
+</section>
+
+<section class="ch" id="ch01">
+  <div class="ch-num">Chapter 01</div>
+  <div class="ch-title">GET YOUR MIND RIGHT</div>
+  <p>You walked into Figma thinking you were about to design a website. That's your first mistake — not because you're wrong about where to start, but because you're wrong about what you're building.</p>
+  <p>You are not building a webpage. <strong>You are building a system that generates webpages.</strong> The moment you internalize that shift, the whole thing gets faster, cleaner, and more intentional.</p>
+  <h3>The Music Production Parallel</h3>
+  <p>Think about how you actually produce. You don't sit down to make one song. You build a sound. A process. A way of working — drum patterns that are distinctly yours, a signature frequency, a mixing approach that carries across everything you touch. Someone hears a track and knows it's yours in the first four bars. That consistency doesn't come from luck. It comes from a system you built and refined. Web design works exactly the same way.</p>
+  <div class="analogy"><div class="a-label">Analogy</div><p>A music producer doesn't reinvent their sound every session. They build a template — drums routed, plugins loaded, signal chain dialed — so every time they sit down, they're building from a foundation. That template is your Figma system. Get it right once. Everything else moves fast.</p></div>
+  <h3>What This Changes</h3>
+  <ul class="sl">
+    <li>You stop making one-off decisions. You start enforcing rules you already made.</li>
+    <li>You stop rebuilding the same components. You start pulling from inventory.</li>
+    <li>You stop guessing. You start designing from structure.</li>
+    <li>The work stops feeling overwhelming. It starts feeling stackable.</li>
+  </ul>
+  <div class="principle"><div class="p-label">The Frame</div><p class="p-text">You are not designing pages. You are building a system that produces pages. The system is the product.</p></div>
+  <div class="pull-quote">&ldquo;Build the engine first. Everything else runs on the engine.&rdquo;</div>
+</section>
+
+<section class="ch" id="ch02">
+  <div class="ch-num">Chapter 02</div>
+  <div class="ch-title">THE FOUR BUCKETS</div>
+  <p>Every decision you will ever make in web design belongs to one of four categories. Not forty. Four. Get these right, everything looks premium. If even one is off, no amount of creativity will save it.</p>
+  <h3>Bucket 01 &mdash; Structure</h3>
+  <p>The skeleton. How content is organized spatially. You don't see structure directly — but if it's wrong, everything built on top looks wrong.</p>
+  <div class="analogy"><div class="a-label">Analogy</div><p>Think about building a house. You never see the framing in the finished walls. But if the framing is off by two inches, no door hangs right, no floor sits level. Structure in design is your framing. Get it right before you touch anything else.</p></div>
+  <h3>Bucket 02 &mdash; Spacing</h3>
+  <p>How things breathe. The distance between elements. This separates professional from amateur — most people treat it as afterthought instead of system.</p>
+  <h3>Bucket 03 &mdash; Typography</h3>
+  <p>Hierarchy. Not fonts — reading order. It tells people what matters most, what to read next, what they can skim. When right, the eye moves without effort.</p>
+  <h3>Bucket 04 &mdash; System Rules</h3>
+  <p>Decisions you make once and never make again. What colors mean what. Which spacing values are allowed. This keeps fifty pages feeling like they came from the same place.</p>
+  <div class="callout"><p>When something looks off, check these four buckets in order. It's almost never the creative idea. It's almost always a failure in one of these four categories.</p></div>
+</section>
+
+<section class="ch" id="ch03">
+  <div class="ch-num">Chapter 03</div>
+  <div class="ch-title">SCREENS, CONTAINERS &amp; GRIDS</div>
+  <h3>The Three Realities</h3>
+  <table class="dt"><thead><tr><th>Device</th><th>Width</th><th>Your Relationship</th></tr></thead>
+  <tbody>
+  <tr><td>Desktop</td><td>1440px</td><td>Primary canvas. Full vision. Home base.</td></tr>
+  <tr><td>Tablet</td><td>768px</td><td>Middle ground. Adapt the layout. Don't rebuild it.</td></tr>
+  <tr><td>Mobile</td><td>375&ndash;430px</td><td>Most of your traffic. Clarity over everything.</td></tr>
+  </tbody></table>
+  <div class="analogy"><div class="a-label">Analogy</div><p>Think about staging a concert. You don't design the show differently for every seat in the venue. You design the stage so it reads correctly from anywhere in the room. Your job is the stage. The screen size is just the seat.</p></div>
+  <h3>Container Rule</h3>
+  <p>Your content lives inside a defined maximum width, centered on the page. That constraint is what makes it feel premium.</p>
+  <div class="code">[ margin ]  [  content &mdash; max 1180px  ]  [ margin ]</div>
+  <div class="principle"><div class="p-label">Rule</div><p class="p-text">Design at 1440px. Content max 1180px. Everything snaps to grid. Never place an element randomly.</p></div>
+</section>
+
+<section class="ch" id="ch04" style="background:rgba(255,255,255,0.01);">
+  <div class="ch-num">Chapter 04</div>
+  <div class="ch-title">SPACING: WHERE PROS SEPARATE</div>
+  <div class="pull-quote">&ldquo;Random spacing is chaos. A spacing scale is discipline. Discipline is what makes things feel expensive.&rdquo;</div>
+  <h3>Your Spacing Scale</h3>
+  <table class="dt"><thead><tr><th>Value</th><th>Tier</th><th>Where It Lives</th></tr></thead>
+  <tbody>
+  <tr><td>8px</td><td>Micro</td><td>Inside small components &mdash; icon/label gaps, tight padding</td></tr>
+  <tr><td>16px</td><td>Small</td><td>Internal component spacing &mdash; buttons, card padding</td></tr>
+  <tr><td>32px</td><td>Medium</td><td>Between components within a group</td></tr>
+  <tr><td>64px</td><td>Large</td><td>Between distinct groups of elements</td></tr>
+  <tr><td>120px</td><td>Section</td><td>Standard gap between page sections</td></tr>
+  <tr><td>200px</td><td>Wide</td><td>Hero sections, dramatic breathing room</td></tr>
+  </tbody></table>
+  <div class="analogy"><div class="a-label">Analogy</div><p>Spacing is rhythm. If your kick drum hits at consistent intervals, everything grooves. If it's off by 16ms, you feel it before you can explain it. Spacing in design works exactly the same way.</p></div>
+  <div class="callout"><p>When something feels too tight or too loose: the value isn't on the scale. Put it on the scale. Problem solved.</p></div>
+</section>
+
+<section class="ch" id="ch05">
+  <div class="ch-num">Chapter 05</div>
+  <div class="ch-title">TYPOGRAPHY: WHERE AUTHORITY LIVES</div>
+  <p>When your mom called your name from the back of the house growing up &mdash; you knew everything about that call before she finished saying your name. The volume told you the urgency. The tone told you the mood. That's typography. It communicates before the reader reads.</p>
+
+  <!-- LIVE TYPOGRAPHY HIERARCHY DEMO -->
+  <div style="margin:32px 0;padding:32px 36px;background:var(--stone-dark);border:1px solid var(--divider);border-left:3px solid var(--green);">
+    <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:3px;color:var(--text-muted);text-transform:uppercase;margin-bottom:28px;">LIVE HIERARCHY DEMO</div>
+    <div style="font-family:var(--f-display);font-size:72px;line-height:0.9;letter-spacing:2px;color:white;text-transform:uppercase;margin-bottom:4px;">WE BUILD<br>WHAT <span style="color:var(--green)">WORKS.</span></div>
+    <div style="font-family:var(--f-mono);font-size:9px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;">H1 &mdash; TUNGSTEN BOLD &mdash; 72px &mdash; authority</div>
+    <div style="font-family:var(--f-display);font-size:42px;line-height:1;letter-spacing:1px;color:var(--text-secondary);text-transform:uppercase;margin-bottom:4px;">SYSTEMS THAT CREATE CLARITY.</div>
+    <div style="font-family:var(--f-mono);font-size:9px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;">H2 &mdash; TUNGSTEN SEMI-BOLD &mdash; 42px &mdash; secondary dominant</div>
+    <div style="font-family:var(--f-machina);font-size:18px;font-weight:700;letter-spacing:0.5px;color:var(--text-primary);margin-bottom:4px;">We design systems that bring clarity, structure, and execution.</div>
+    <div style="font-family:var(--f-mono);font-size:9px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;">H3 &mdash; PP NEUE MACHINA BOLD &mdash; 18px &mdash; structure</div>
+    <div style="font-family:var(--f-body);font-size:17px;line-height:1.8;color:var(--text-secondary);max-width:560px;margin-bottom:4px;">We partner with visionary leaders to architect clarity, build strategy, and create lasting impact across business, culture, and technology.</div>
+    <div style="font-family:var(--f-mono);font-size:9px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;">BODY &mdash; GENERAL SANS REGULAR &mdash; 17px &mdash; clarity</div>
+    <div style="font-family:var(--f-editorial);font-size:20px;font-style:italic;font-weight:400;color:rgba(156,255,0,0.9);line-height:1.5;max-width:540px;margin-bottom:4px;">&ldquo;Systems that create clarity don&rsquo;t just scale &mdash; they sustain.&rdquo;</div>
+    <div style="font-family:var(--f-mono);font-size:9px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;">EDITORIAL &mdash; CANELA ITALIC &mdash; 20px &mdash; emotion</div>
+    <div style="font-family:var(--f-mono);font-size:11px;letter-spacing:4px;color:var(--green);text-transform:uppercase;">01 / SYSTEM STRUCTURE</div>
+    <div style="font-family:var(--f-mono);font-size:9px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px;">MICRO &mdash; DM MONO &mdash; 11px &mdash; system signal</div>
+  </div>
+
+  <h3>Your Font System &mdash; FORM.</h3>
+  <table class="dt"><thead><tr><th>Font</th><th>Role</th><th>Character</th></tr></thead>
+  <tbody>
+  <tr><td>Tungsten Bold/Semi</td><td>H1, H2 &mdash; ALL CAPS</td><td>Authority. Power. Command.</td></tr>
+  <tr><td>PP Neue Machina Bold</td><td>H3 &mdash; Sentence case</td><td>Structure. Precision. Technical.</td></tr>
+  <tr><td>General Sans Regular/Medium</td><td>Body, Supporting</td><td>Clarity. Readable. Clean.</td></tr>
+  <tr><td>DM Mono</td><td>Micro labels, code</td><td>System signal. Technical identity.</td></tr>
+  <tr><td>Canela Italic</td><td>Editorial, pull quotes</td><td>Emotion. Premium contrast. Depth.</td></tr>
+  </tbody></table>
+  <div class="callout"><p>If everything is loud, nothing is loud. One dominant H1 per section. Everything else supports it in a clear downward hierarchy.</p></div>
+  <div class="principle"><div class="p-label">Rule</div><p class="p-text">Tungsten never goes below 24px. General Sans carries all body copy. DM Mono for system labels and code. Canela only for editorial pull moments. Maximum five size levels per page.</p></div>
+</section>
+
+<section class="ch" id="ch06" style="background:var(--bg-onyx);position:relative;">
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(156,255,0,0.06),transparent 55%),radial-gradient(circle at 10% 60%,rgba(48,0,124,0.08),transparent 50%);pointer-events:none;"></div>
+  <div style="position:relative;z-index:1;">
+  <div class="ch-num">Chapter 06</div>
+  <div class="ch-title">COLOR: A LANGUAGE, NOT A VIBE</div>
+  <p>Color is not decoration. The question isn't what looks good. The question is: what does this mean, and does it mean that consistently every time it appears?</p>
+  <h3>The FORM. Color System</h3>
+  <table class="dt"><thead><tr><th>Color</th><th>Hex</th><th>Meaning &amp; Function</th></tr></thead>
+  <tbody>
+  <tr><td>Black / Onyx</td><td style="font-family:var(--f-mono);font-size:12px;">#0A0A0A</td><td>Foundation. Command. Authority. Everything sits on this.</td></tr>
+  <tr><td>White <span style="display:inline-block;width:10px;height:10px;background:#FFFFFF;border:1px solid #555;border-radius:2px;vertical-align:middle;margin-left:4px;"></span></td><td style="font-family:var(--f-mono);font-size:12px;">#FFFFFF</td><td>Contrast. Space. Clarity.</td></tr>
+  <tr><td>Life Green <span style="display:inline-block;width:10px;height:10px;background:#9CFF00;border-radius:2px;vertical-align:middle;margin-left:4px;"></span></td><td style="font-family:var(--f-mono);font-size:12px;">#9CFF00</td><td>Action. CTA. The primary signal. Use it with restraint.</td></tr>
+  <tr><td>Legacy Purple <span style="display:inline-block;width:10px;height:10px;background:#30007C;border-radius:2px;vertical-align:middle;margin-left:4px;"></span></td><td style="font-family:var(--f-mono);font-size:12px;">#30007C</td><td>Strategy. Intelligence. Depth. Conceptual moments.</td></tr>
+  <tr><td>Fire Orange <span style="display:inline-block;width:10px;height:10px;background:#FF5E32;border-radius:2px;vertical-align:middle;margin-left:4px;"></span></td><td style="font-family:var(--f-mono);font-size:12px;">#FF5E32</td><td>Execution. Momentum. Urgency. Energy of movement.</td></tr>
+  <tr><td>Gold Leaf <span style="display:inline-block;width:10px;height:10px;background:#D4AF37;border-radius:2px;vertical-align:middle;margin-left:4px;"></span></td><td style="font-family:var(--f-mono);font-size:12px;">#D4AF37</td><td>Legacy. Premium. Significance. Use it sparingly.</td></tr>
+  <tr><td>World Blue <span style="display:inline-block;width:10px;height:10px;background:#3A39FF;border-radius:2px;vertical-align:middle;margin-left:4px;"></span></td><td style="font-family:var(--f-mono);font-size:12px;">#3A39FF</td><td>Technology. Structure. Trust.</td></tr>
+  </tbody></table>
+  <div class="analogy"><div class="a-label">Analogy</div><p>Traffic signals don't have instructions written on them. The color communicates before the brain processes the word. That's the target. Green should feel like forward movement before the reader reads the button label. Gold should feel like weight and significance before they read the claim.</p></div>
+  <div class="principle"><div class="p-label">Rule</div><p class="p-text">90% neutral. 10% signal. One primary accent (Green) per section. One optional secondary accent. Never all four accents together &mdash; that kills the brand instantly.</p></div>
+  </div>
+</section>
+
+<section class="ch" id="ch07">
+  <div class="ch-num">Chapter 07</div>
+  <div class="ch-title">MOTION: PREMIUM IS QUIET</div>
+  <p>Motion is not for showing off. That's the amateur version. Professional motion has one job: guide attention.</p>
+  <div class="analogy"><div class="a-label">Analogy</div><p>A luxury car door doesn't slam. It closes with exactly enough resistance &mdash; a soft, controlled thud &mdash; and then it's done. That restraint is the premium. Your site's motion should close like that door.</p></div>
+  <table class="dt"><thead><tr><th>Motion</th><th>Behavior</th><th>Use</th></tr></thead>
+  <tbody>
+  <tr><td>Fade + Rise</td><td>opacity 0&rarr;1, translateY 30px&rarr;0</td><td>Primary entrance &mdash; text, sections, cards</td></tr>
+  <tr><td>Stagger</td><td>80&ndash;120ms delay between items</td><td>Lists, grids, card sets</td></tr>
+  <tr><td>Hover Lift</td><td>translateY -4 to -6px, 0.2s</td><td>Cards and buttons only</td></tr>
+  <tr><td>Section Transition</td><td>Subtle bg shift on scroll entry</td><td>Between major sections</td></tr>
+  </tbody></table>
+  <div class="code">Easing: cubic-bezier(0.22, 1, 0.36, 1)
+Fast: 0.2s  |  Standard: 0.6s  |  Slow: 0.8s (CTA moments)</div>
+  <div class="principle"><div class="p-label">Rule</div><p class="p-text">Motion is infrastructure, not decoration. If it calls attention to itself, it failed its job.</p></div>
+</section>
+
+<section class="ch" id="ch08">
+  <div class="ch-num">Chapter 08</div>
+  <div class="ch-title">FIGMA: YOUR STUDIO, NOT JUST A TOOL</div>
+  <p>Stop thinking of Figma as a design tool. Figma is your production system. Build everything once and pull from it forever after.</p>
+  <table class="dt"><thead><tr><th>Layer</th><th>Name</th><th>What Lives Here</th></tr></thead>
+  <tbody>
+  <tr><td>01</td><td>Foundations</td><td>Colors, type scales, spacing tokens. The atoms everything is made of.</td></tr>
+  <tr><td>02</td><td>Core</td><td>Buttons, inputs, icons, badges. The building blocks.</td></tr>
+  <tr><td>03</td><td>Blocks</td><td>Cards, rows, form sections, media groups. Assembled components.</td></tr>
+  <tr><td>04</td><td>Sections</td><td>Hero, CTA, feature grids, navigation. Complete page pieces.</td></tr>
+  </tbody></table>
+  <div class="analogy"><div class="a-label">Analogy</div><p>A contractor doesn't hand-cut every door frame on the job site. They come pre-built to spec from the factory. When the spec changes, the factory updates the mold and every future door reflects the change. Components are your pre-built door frames &mdash; build them right once, install them everywhere.</p></div>
+  <div class="code">Button/Primary
+  &boxur; size: [small] [medium] [large]
+  &boxur; state: [default] [hover] [disabled]</div>
+  <div class="principle"><div class="p-label">Rule</div><p class="p-text">Never redraw something you've already built. First time you make it, it becomes a component. Second time you need it, you pull from inventory.</p></div>
+</section>
+
+<section class="ch" id="ch09" style="background:rgba(255,255,255,0.01);">
+  <div class="ch-num">Chapter 09</div>
+  <div class="ch-title">FIGMA PAGE STRUCTURE FOR FORM.</div>
+  <table class="dt"><thead><tr><th>Page</th><th>Function</th></tr></thead>
+  <tbody>
+  <tr><td>00_SYSTEM</td><td>Source of truth. Colors, typography, spacing, grid, rules. Reference only &mdash; never design here.</td></tr>
+  <tr><td>01_COMPONENTS</td><td>The toolbox. Every reusable element lives here.</td></tr>
+  <tr><td>02_SECTIONS</td><td>Prebuilt page blocks. Hero, Statement, Problem, CTA.</td></tr>
+  <tr><td>03_PAGES</td><td>Final output. Pages assembled from sections. Last thing you build.</td></tr>
+  </tbody></table>
+  <table class="dt" style="margin-top:24px;"><thead><tr><th>Section</th><th>Job</th></tr></thead>
+  <tbody>
+  <tr><td>Hero</td><td>First impression. What you do, for who, why it matters. One clear CTA.</td></tr>
+  <tr><td>Statement</td><td>Positioning. The sentence that makes the right person lean forward.</td></tr>
+  <tr><td>Problem</td><td>Agitation. Name what is broken so they feel understood.</td></tr>
+  <tr><td>Solution / Flow</td><td>Reframe. Show the path from where they are to where they need to be.</td></tr>
+  <tr><td>Proof</td><td>Evidence. Results, outcomes, receipts. Not claims.</td></tr>
+  <tr><td>CTA</td><td>Direction. Book the call. One action. No confusion.</td></tr>
+  </tbody></table>
+  <div class="principle"><div class="p-label">Developer Handoff Test</div><p class="p-text">When a developer opens your Figma file, can they build it without asking you a single question? If no &mdash; your file is incomplete, regardless of how good it looks.</p></div>
+</section>
+
+<!-- ═════ PART II ═════ -->
+<section class="part" id="part2" style="background:var(--bg-onyx);position:relative;">
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(156,255,0,0.05),transparent 60%);pointer-events:none;"></div>
+  <div style="position:relative;">
+  <div class="part-num">Part II</div>
+  <div class="part-title">THE REVENUE<br>MACHINE</div>
+  </div>
+</section>
+
+<section class="ch" id="ch10">
+  <div class="ch-num">Chapter 10</div>
+  <div class="ch-title">YOUR WEBSITE HAS ONE JOB</div>
+  <p>Your website has one job: <strong>get the right people into a conversation with you.</strong> Everything else is secondary.</p>
+  <div class="pull-quote">&ldquo;Systems that make vision work.&rdquo;</div>
+  <h3>The Three Offers</h3>
+  <table class="dt"><thead><tr><th>Offer</th><th>Price Range</th><th>What It Is</th></tr></thead>
+  <tbody>
+  <tr><td>System Audit</td><td>$3K&ndash;$10K</td><td>Clarity for serious operators. Deep analysis, strategic direction, documented findings.</td></tr>
+  <tr><td>System Build</td><td>$10K&ndash;$75K+</td><td>Core revenue. Strategy, architecture, implementation.</td></tr>
+  <tr><td>System Continuity</td><td>$2K&ndash;$10K/mo</td><td>Ongoing optimization, strategic guidance. Your recurring base.</td></tr>
+  </tbody></table>
+  <h3>High-Converting Page Flow</h3>
+  <ol class="sl">
+    <li>Pattern Interrupt &mdash; Stop the scroll. Speak to the real problem.</li>
+    <li>Problem &mdash; Make them feel understood. Name what they're living with.</li>
+    <li>Consequence &mdash; The cost of staying where they are. This is where people decide.</li>
+    <li>Reframe &mdash; It's not a performance issue. It's a structure issue.</li>
+    <li>Authority &mdash; Why FORM. Confident and specific.</li>
+    <li>Offer &mdash; Three clear paths. No ambiguity.</li>
+    <li>Process &mdash; Certainty. Show the path.</li>
+    <li>CTA &mdash; Book the strategy call. No soft language.</li>
+  </ol>
+  <div class="principle"><div class="p-label">Positioning Rule</div><p class="p-text">Replace "we build websites" with "we build systems that produce results." Replace "our services" with "our systems." Every word of positioning matters.</p></div>
+</section>
+
+<section class="ch" id="ch11" style="background:rgba(255,255,255,0.01);">
+  <div class="ch-num">Chapter 11</div>
+  <div class="ch-title">THE CALL THAT CLOSES</div>
+  <p>This is not a sales call. This is a structured conversation that reveals truth and leads to a decision. <strong>Diagnosis, not persuasion.</strong></p>
+  <h3>Call Opening &mdash; Control the Room</h3>
+  <div class="code">Hey &mdash; glad we could connect. Here&rsquo;s how I want to use our time.
+I want to understand what you&rsquo;re building, what&rsquo;s working,
+what&rsquo;s not, and where things are breaking down.
+If I can help, I&rsquo;ll show you exactly how.
+If I can&rsquo;t, I&rsquo;ll tell you that too. Sound good?</div>
+  <h3>The Reframe</h3>
+  <div class="code">Let me reflect something back to you.
+It doesn&rsquo;t sound like a performance issue.
+It sounds like a structure issue.</div>
+  <h3>The Close</h3>
+  <div class="code">Here&rsquo;s what I&rsquo;d recommend. We start with a system audit.
+We identify exactly where things are breaking and what needs to change.
+From there, we can decide if it makes sense to build it out.
+Does that sound like the right next step?</div>
+  <p>Then stop talking. Let them respond. Hold the silence.</p>
+  <table class="dt"><thead><tr><th>They Say</th><th>You Say</th></tr></thead>
+  <tbody>
+  <tr><td>"I need to think about it"</td><td>"Totally fair. What specifically are you unsure about?"</td></tr>
+  <tr><td>"We don't have time"</td><td>"That's usually a sign the system isn't working. Things should feel lighter."</td></tr>
+  <tr><td>"Is it worth it?"</td><td>"What's the cost of staying where you are? Unclear outcomes. Burned out team."</td></tr>
+  </tbody></table>
+  <div class="principle"><div class="p-label">Tone Standard</div><p class="p-text">Calm. Direct. Clear. Confident. Pastoral. Not pushy, not salesy. You care about the person and you are honest about what will actually help.</p></div>
+</section>
+
+<section class="ch" id="ch12">
+  <div class="ch-num">Chapter 12</div>
+  <div class="ch-title">THE FINANCIAL MODEL</div>
+  <p>Price is based on outcome plus leverage &mdash; not hours.</p>
+  <div class="code">Monthly Revenue = (New Deals &times; Avg Deal Size) + Recurring Revenue
+
+Example:
+3 builds &times; $12,000 = $36,000
+5 retainers &times; $2,000 = $10,000
+Total: $46,000 / month</div>
+  <table class="dt"><thead><tr><th>Phase</th><th>Target</th><th>What Changes</th></tr></thead>
+  <tbody>
+  <tr><td>$0 &rarr; $10K/mo</td><td>5 clients &times; $2K</td><td>Prove you can close and deliver. Speed over perfection.</td></tr>
+  <tr><td>$10K &rarr; $100K/mo</td><td>20 clients &times; $5K</td><td>System and team. Consistency over spikes.</td></tr>
+  <tr><td>$100K &rarr; $1M/mo</td><td>20 clients &times; $50K</td><td>Enterprise. Fewer, bigger clients. Leverage.</td></tr>
+  </tbody></table>
+  <div class="principle"><div class="p-label">Reality Check</div><p class="p-text">You don't scale by working more. You scale by increasing deal size, improving close rate, and adding retainers. Three levers. Pull them in that order.</p></div>
+</section>
+
+<!-- ═════ PART III ═════ -->
+<section class="part" id="part3">
+  <div class="part-num">Part III</div>
+  <div class="part-title">THE OPERATIONS<br>SYSTEM</div>
+</section>
+
+<section class="ch" id="ch13">
+  <div class="ch-num">Chapter 13</div>
+  <div class="ch-title">MONDAY.COM: COMMAND CENTER</div>
+  <table class="dt"><thead><tr><th>Board</th><th>Purpose</th></tr></thead>
+  <tbody>
+  <tr><td>FORM. &mdash; Leads</td><td>Capture everyone incoming. Website, social, referrals. Nothing gets missed.</td></tr>
+  <tr><td>FORM. &mdash; Pipeline</td><td>Track deals from call to close. Where money is made or lost.</td></tr>
+  <tr><td>FORM. &mdash; Clients</td><td>Active relationships. Health, status, service type.</td></tr>
+  <tr><td>FORM. &mdash; Delivery</td><td>Execution. Clarity &rarr; Structure &rarr; Execution &rarr; Continuity.</td></tr>
+  <tr><td>FORM. &mdash; Follow-Up</td><td>Long-term revenue. Past leads, past clients, future opportunities.</td></tr>
+  </tbody></table>
+  <h3>Daily Operating Ritual</h3>
+  <ol class="sl">
+    <li>Open Pipeline. Which deal needs movement today?</li>
+    <li>Open Delivery. Which task is due or overdue?</li>
+    <li>Open Follow-Up. Who needs to hear from you this week?</li>
+  </ol>
+  <div class="principle"><div class="p-label">Daily Habit</div><p class="p-text">Check the Pipeline. Move deals forward. That one habit is worth more than any tool, strategy, or content you will ever create.</p></div>
+</section>
+
+<section class="ch" id="ch14" style="background:rgba(255,255,255,0.01);">
+  <div class="ch-num">Chapter 14</div>
+  <div class="ch-title">AUTOMATION: RUNS WHILE YOU SLEEP</div>
+  <div class="code">Visitor hits site &rarr; clicks CTA
+&rarr; Books call in Calendly
+&rarr; Zapier auto-creates Pipeline item in Monday
+&rarr; Confirmation email sends automatically
+&rarr; You run the call
+&rarr; You update status
+&rarr; System routes to Client or Follow-Up automatically</div>
+  <table class="dt"><thead><tr><th>Trigger</th><th>Action</th></tr></thead>
+  <tbody>
+  <tr><td>New Calendly booking</td><td>Create Pipeline item in Monday</td></tr>
+  <tr><td>Status &rarr; Closed Won</td><td>Create Clients board item</td></tr>
+  <tr><td>Status &rarr; Closed Lost</td><td>Create Follow-Up board item</td></tr>
+  <tr><td>No update for 3 days</td><td>Notify you</td></tr>
+  <tr><td>Follow-up date arrives</td><td>Notify you with contact details</td></tr>
+  </tbody></table>
+  <div class="principle"><div class="p-label">System Rule</div><p class="p-text">If it is not in Monday, it does not exist. Every lead, every deal, every client, every task. The system is the truth.</p></div>
+</section>
+
+<section class="ch" id="ch15">
+  <div class="ch-num">Chapter 15</div>
+  <div class="ch-title">CLIENT ONBOARDING + DELIVERY</div>
+  <h3>First 72 Hours</h3>
+  <ol class="sl">
+    <li>Send "We're in" email immediately after close</li>
+    <li>Create Onboarding board item</li>
+    <li>Schedule kickoff call within 48 hours</li>
+    <li>Send intake form before the kickoff call</li>
+    <li>Run kickoff call &mdash; structured, not casual</li>
+    <li>Perform system audit and document findings</li>
+    <li>Transition to Delivery board</li>
+  </ol>
+  <table class="dt"><thead><tr><th>Phase</th><th>What Happens</th></tr></thead>
+  <tbody>
+  <tr><td>Clarity</td><td>Confirm the problem, confirm the outcome, align with client.</td></tr>
+  <tr><td>Structure</td><td>Design the system architecture, define workflows, assign roles.</td></tr>
+  <tr><td>Execution</td><td>Build the systems, implement tools, train the team.</td></tr>
+  <tr><td>Continuity</td><td>Monitor, optimize, adjust, and scale. The retainer phase.</td></tr>
+  </tbody></table>
+  <div class="principle"><div class="p-label">Client Experience Standard</div><p class="p-text">Structure + Communication = Premium Client Experience. The work is important. How the work feels to receive is equally important.</p></div>
+</section>
+
+<!-- ═════ PART IV ═════ -->
+<section class="part" id="part4" style="background:var(--bg-onyx);position:relative;">
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 40%,rgba(48,0,124,0.10),transparent 55%);pointer-events:none;"></div>
+  <div style="position:relative;">
+  <div class="part-num">Part IV</div>
+  <div class="part-title">THE CONTENT<br>MACHINE</div>
+  </div>
+</section>
+
+<section class="ch" id="ch16">
+  <div class="ch-num">Chapter 16</div>
+  <div class="ch-title">CONTENT IS AUTHORITY, NOT MARKETING</div>
+  <p>You are not trying to reach everyone. You are trying to be <strong>undeniable to the right people.</strong></p>
+  <table class="dt"><thead><tr><th>Type</th><th>Use</th><th>Volume</th></tr></thead>
+  <tbody>
+  <tr><td>Problem Content</td><td>Name the real problem so the right people recognize themselves.</td><td>70%</td></tr>
+  <tr><td>Clarity Content</td><td>Break down a concept at a structural level. Builds credibility.</td><td>20%</td></tr>
+  <tr><td>Authority Content</td><td>Position FORM. Define what you do and are not.</td><td>10%</td></tr>
+  </tbody></table>
+  <div class="code">When someone engages, reply:
+
+Appreciate that.
+Out of curiosity &mdash;
+what&rsquo;s actually not working right now?</div>
+  <div class="principle"><div class="p-label">Platform Standard</div><p class="p-text">Post 1&ndash;2 times per day. Respond to all engagement. Content creates attention. Conversations create clients.</p></div>
+</section>
+
+<section class="ch" id="ch17" style="background:rgba(255,255,255,0.01);">
+  <div class="ch-num">Chapter 17</div>
+  <div class="ch-title">VISUAL CONTENT SYSTEM IN FIGMA</div>
+  <table class="dt"><thead><tr><th>Layout</th><th>Use</th></tr></thead>
+  <tbody>
+  <tr><td>Statement</td><td>Bold, one-idea post. Big Tungsten type. One truth. The scroll-stopper.</td></tr>
+  <tr><td>Breakdown</td><td>Numbered list. Structured thinking. Shows how you diagnose.</td></tr>
+  <tr><td>Contrast</td><td>Split layout. "We don't do X. We do Y." Pure positioning.</td></tr>
+  <tr><td>Minimal</td><td>Almost nothing on screen. High-end moment.</td></tr>
+  <tr><td>Framework</td><td>Process flow. Clarity &rarr; Structure &rarr; Execution &rarr; Impact.</td></tr>
+  </tbody></table>
+  <div class="code">Frame: 1080 &times; 1350  |  Background: #000000  |  Grid: 12col, 80px margin
+H1 &mdash; Tungsten &mdash; 120px &mdash; line-height 0.9 &mdash; ALL CAPS
+Label &mdash; DM Mono &mdash; 12px &mdash; tracking +8%</div>
+</section>
+
+<!-- ═════ PART V ═════ -->
+<section class="part" id="part5">
+  <div class="part-num">Part V</div>
+  <div class="part-title">THE TEAM<br>&amp; THE SCALE</div>
+</section>
+
+<section class="ch" id="ch18">
+  <div class="ch-num">Chapter 18</div>
+  <div class="ch-title">BUILDING THE TEAM THAT RUNS FORM.</div>
+  <table class="dt"><thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+  <tbody>
+  <tr><td>You &mdash; Operator</td><td>Vision, sales (early), system design, final decisions. Stop doing tasks. Start making calls.</td></tr>
+  <tr><td>Pipeline Manager</td><td>Manages Monday Pipeline. Follows up daily. Books calls. Moves deals.</td></tr>
+  <tr><td>Systems Builder</td><td>Executes Delivery board. Builds workflows. Implements systems.</td></tr>
+  <tr><td>Creative / Design</td><td>Figma builds, brand visuals, client assets.</td></tr>
+  </tbody></table>
+  <h3>Hiring Order</h3>
+  <ol class="sl">
+    <li>Pipeline Manager &mdash; immediately increases revenue</li>
+    <li>Systems Builder &mdash; removes you from execution</li>
+    <li>Creative Support &mdash; increases speed and quality</li>
+  </ol>
+  <div class="principle"><div class="p-label">Team Standard</div><p class="p-text">No role exists without a defined responsibility. No responsibility exists without an SOP. No SOP exists without a measurable outcome.</p></div>
+</section>
+
+<section class="ch" id="ch19" style="background:rgba(255,255,255,0.01);">
+  <div class="ch-num">Chapter 19</div>
+  <div class="ch-title">SOPS: STANDARD OPERATING PROCEDURES</div>
+  <p>An SOP is not a bureaucratic document. It is how you train someone to do the work the way you would do the work, without you being in the room.</p>
+  <div class="code">Trigger:    What starts this process?
+Actions:    What happens step by step?
+Output:     What does done look like?
+Done When:  What defines completion?</div>
+  <ul class="sl">
+    <li><strong>SOP 1 &mdash; Sales:</strong> Lead enters &rarr; review &rarr; run call &rarr; update status &rarr; if closed, send onboarding email</li>
+    <li><strong>SOP 2 &mdash; Onboarding:</strong> Email &rarr; kickoff &rarr; intake &rarr; audit &rarr; transition to Delivery</li>
+    <li><strong>SOP 3 &mdash; Delivery:</strong> Clarity &rarr; Structure &rarr; Execution &rarr; Continuity, each phase with defined tasks</li>
+    <li><strong>SOP 4 &mdash; Retention:</strong> Review results &rarr; introduce continuity &rarr; retain or schedule reengagement</li>
+  </ul>
+  <div class="callout"><p>If someone can't operate correctly after following your SOP, it is not a people problem. It is a documentation problem. Fix the SOP.</p></div>
+</section>
+
+<section class="ch" id="ch20">
+  <div class="ch-num">Chapter 20</div>
+  <div class="ch-title">THE EXECUTIVE DASHBOARD</div>
+  <p>You cannot control what you cannot see. And you cannot scale what you cannot measure.</p>
+  <table class="dt"><thead><tr><th>Symptom</th><th>Diagnosis</th><th>Fix</th></tr></thead>
+  <tbody>
+  <tr><td>High content, low leads</td><td>Messaging problem</td><td>Rewrite the content</td></tr>
+  <tr><td>High leads, low calls</td><td>Funnel problem</td><td>Fix the CTA or booking flow</td></tr>
+  <tr><td>High calls, low closes</td><td>Sales problem</td><td>Improve the call script</td></tr>
+  <tr><td>High closes, low revenue</td><td>Pricing problem</td><td>Increase deal size</td></tr>
+  </tbody></table>
+  <div class="principle"><div class="p-label">Leadership Standard</div><p class="p-text">You watch the system. You identify bottlenecks. You fix the constraint. That is your job now.</p></div>
+</section>
+
+<section class="ch" id="ch21" style="background:rgba(255,255,255,0.01);">
+  <div class="ch-num">Chapter 21</div>
+  <div class="ch-title">THE SCALE PLAN: 0 &rarr; $1M/MONTH</div>
+  <h3>Phase 1: Zero to $10K/Month</h3>
+  <p>Prove you can close and deliver. Nothing else matters. Five clients at $2,000 each. Twenty to thirty outreach messages per day. Move.</p>
+  <h3>Phase 2: $10K to $100K/Month</h3>
+  <p>Stop doing everything. This is where team becomes real. Systems replace effort. Consistency replaces spikes.</p>
+  <h3>Phase 3: $100K to $1M/Month</h3>
+  <p>Stop thinking in clients. Start thinking in contracts. Enterprise positioning. Fewer, bigger clients. More leverage. Less complexity.</p>
+  <div class="code">Traffic (content + outbound)
+&rarr; Conversations (DMs + calls)
+&rarr; Conversions (sales process)
+&rarr; Delivery (systems + team)
+&rarr; Retention and Expansion</div>
+  <div class="callout"><p>Forget the million dollar number right now. Focus on closing five clients and delivering results. The path to scale is built on proof. Get the proof first.</p></div>
+  <div class="principle"><div class="p-label">The Only Rule That Matters</div><p class="p-text">More conversations equals more revenue. Everything else is infrastructure. If you are not having enough conversations, nothing else matters yet.</p></div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" style="background:var(--bg-onyx);position:relative;">
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 40% 50%,rgba(156,255,0,0.06),transparent 60%),radial-gradient(circle at 80% 20%,rgba(48,0,124,0.08),transparent 50%);pointer-events:none;"></div>
+  <div style="position:relative;">
+  <div class="pull-quote">&ldquo;You didn&rsquo;t want to learn design. What you&rsquo;ve actually been learning is how to control experience.&rdquo;</div>
+  <p>You walked into this with the calling. You had the taste. You knew what things should feel like when they were right. What you needed was the technical vocabulary &mdash; the systems, the frameworks, the architecture.</p>
+  <p>That's in your hands now.</p>
+  <p>The research is done. The framework is built. The only thing left is the execution.</p>
+  <div class="decl">Build the system. Run the system.<br>Refine the system. Scale what works.</div>
+  <div class="finale">FORM. IS NOT AN IDEA ANYMORE. IT&rsquo;S A COMPANY.</div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<div class="sig-block" style="background:var(--bg-onyx);">
+  <div class="sig-eyebrow">Written &amp; Authored By</div>
+  <div class="sig-svg"><img src="data:image/png;base64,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" width="520" height="138" style="display:block;max-width:100%;opacity:1;" alt="Dontae Ladson signature"></div>
+  <div class="sig-name">DONTAE LADSON</div>
+  <div class="sig-role">Founder &amp; Chief Systems Architect &mdash; FORM.</div>
+  <div class="sig-meta">
+    <span>FORM. Operating System V1.0</span>
+    <span>Dontae Ladson Writing System</span>
+    <span>Internal Reference</span>
+    <span>Not for Distribution</span>
+    <span>2026</span>
+  </div>
+</div>
+
+</main>
+
+<!-- CURSOR GLOW -->
+<div id="cg" style="position:fixed;width:280px;height:280px;background:radial-gradient(circle,rgba(156,255,0,0.10),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:50;transition:left 0.08s,top 0.08s;left:-300px;top:-300px;"></div>
+
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pb').style.width=(s/h*100)+'%';
+});
+
+// Cursor glow
+const cg=document.getElementById('cg');
+document.addEventListener('mousemove',e=>{cg.style.left=e.clientX+'px';cg.style.top=e.clientY+'px';});
+
+// Active nav
+const ids=document.querySelectorAll('[id]');
+const links=document.querySelectorAll('.nav-link');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector('.nav-link[href="#'+e.target.id+'"]');
+      if(a){a.classList.add('active');a.scrollIntoView({block:'nearest',behavior:'smooth'});}
+    }
+  });
+},{rootMargin:'-15% 0px -78% 0px'});
+ids.forEach(el=>obs.observe(el));
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.ch,.part,.closing,.sig-block');
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.animation='fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both';}});
+},{threshold:0.05});
+reveals.forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(24px)';
+  ro.observe(el);
+});
+const style=document.createElement('style');
+style.textContent='@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}';
+document.head.appendChild(style);
+</script>
+</body>
+</html>
